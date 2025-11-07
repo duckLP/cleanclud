@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CleanCloud</title>
+<link rel="stylesheet" href="css/syle.css">
+</head>
+<body>
+<header>
+    <h1> <p style="color: white;"><marquee> VAMOS A SALVAR EL MUNDO!</marquee></h1></p>
+	<h1><p style="color: white;">CleanCloud</h1></p>
+	<nav>
+	<ul>
+		<li><a href="index.html"title="Página principal">Inicio</a></li>
+		<li><a href="Programa.html"title="Uso del programa">Empieza a salvar el ambiente</a></li>
+    <li><a href="Encuesta.html" title="Deja tu opinión">Encuesta</a></li>
+
+</header>
+<main>
+	<h2>Bienvenido al programa principal de CleanCloud</h2>
+	<p>Aqui puedes probar el programa principal de CleanCloud.</p>
+	<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>CleanCloud - Ahorra agua y energía</title>
+  <style>
+    /* Tema: cielo y nubes */
+    body {
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #8fd3ff 0%, #e6f7ff 60%, #ffffff 100%);
+      color: #173753;
+      text-align: center;
+      margin: 0;
+      padding: 20px 0 60px 0;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    h1 {
+      color: #0b3b5a;
+      font-size: 2.2rem;
+      margin: 8px 0 4px;
+      text-shadow: 0 2px 6px rgba(11,59,90,0.08);
+    }
+
+    p.lead {
+      color: #285b7a;
+      margin-top: 0;
+      margin-bottom: 18px;
+    }
+
+    /* Área de arrastre: estilo "nube" */
+    #drop-area {
+      border: 2px dashed rgba(255,255,255,0.7);
+      border-radius: 28px;
+      padding: 36px 28px;
+      background: rgba(255,255,255,0.85);
+      cursor: pointer;
+      margin: 20px auto;
+      max-width: 640px;
+      box-shadow: 0 10px 30px rgba(9,49,76,0.08), inset 0 -6px 18px rgba(0,0,0,0.02);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    #drop-area.highlight {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(9,49,76,0.12);
+    }
+
+    #drop-area .cloud-emoji {
+      font-size: 48px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    #fileElem {
+      display: none;
+    }
+
+    /* Botones con gradiente y sombras suaves */
+    button {
+      background: linear-gradient(180deg,#4facfe 0%,#00f2fe 100%);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      font-size: 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      margin-top: 14px;
+      box-shadow: 0 6px 18px rgba(33,150,243,0.18);
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    button:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(33,150,243,0.18); }
+
+    /* Resultados: tarjeta con borde azul y estilo nube */
+    #results {
+      margin-top: 18px;
+      text-align: left;
+      max-width: 760px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 20px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.95);
+      box-shadow: 0 8px 36px rgba(11,59,90,0.06);
+      border: 1px solid rgba(64,150,222,0.08);
+    }
+
+    .duplicate { color: #c92a2a; font-weight: 600; }
+    .unique { color: #198754; font-weight: 600; }
+
+    .file-list li { margin: 8px 0; padding: 10px; background: #f7fbff; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; }
+
+    .duplicate-warning { margin: 16px 0; padding: 12px; background: #fff8f8; border: 1px solid #ffe5e5; border-radius: 8px; color: #9b2c2c; }
+
+    #savedFiles { margin-top: 16px; padding: 12px; background: rgba(246,252,255,0.9); border-radius: 10px; }
+    .saved-file { display:flex; justify-content:space-between; align-items:center; padding:8px; border-bottom: 1px dashed rgba(0,0,0,0.04); }
+    .saved-file:last-child { border-bottom: none; }
+    .saved-date { color: #5b6b78; font-size: 0.9em; }
+
+    .clear-saved { background: linear-gradient(180deg,#ff7a7a,#ff5a5a); font-size: 14px; padding: 8px 16px; border-radius: 999px; }
+    .clear-saved:hover { filter: brightness(.96); }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      #drop-area { padding: 24px; border-radius: 18px; }
+      #results { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌍 CleanCloud</h1>
+  <p class="lead">Arrastra tus archivos para detectar duplicados y calcular tu ahorro 🌱</p>
+
+  <div id="drop-area">
+    <span class="cloud-emoji">☁️</span>
+    <h2 style="margin:0; font-size:1.05rem; color:#0b3b5a;">Arrastra aquí tus archivos o haz clic para seleccionarlos</h2>
+    <p style="margin-top:8px; color:#2b556f; font-size:0.95rem;">Soporta múltiples archivos — el análisis es automático</p>
+    <input type="file" id="fileElem" multiple>
+  </div>
+
+  <button id="showIndexBtn" style="margin-left:8px;">📁 Ver índice</button>
+
+  <div id="results"></div>
+
+  <script>
+  const dropArea = document.getElementById("drop-area");
+  const fileInput = document.getElementById("fileElem");
+  const showIndexBtn = document.getElementById("showIndexBtn");
+  const resultsDiv = document.getElementById("results");
+    let files = [];
+
+    // Función para cargar el índice de archivos guardados
+    function loadSavedIndex() {
+      try {
+        return JSON.parse(localStorage.getItem('fileIndex') || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    // Función para guardar el índice
+    function saveSavedIndex(index) {
+      localStorage.setItem('fileIndex', JSON.stringify(index));
+      showSavedFiles();
+    }
+
+    // Mostrar archivos guardados
+    function showSavedFiles() {
+      const index = loadSavedIndex();
+      const keys = Object.keys(index);
+      
+      if (!document.getElementById('savedFiles')) {
+        const savedSection = document.createElement('div');
+        savedSection.id = 'savedFiles';
+        savedSection.innerHTML = `
+          <h3>📚 Archivos registrados previamente</h3>
+          <button class="clear-saved" onclick="clearSavedFiles()">Borrar registro</button>
+          <div id="savedFilesList"></div>
+        `;
+        resultsDiv.appendChild(savedSection);
+      }
+
+      const list = document.getElementById('savedFilesList');
+      if (keys.length === 0) {
+        list.innerHTML = '<p>No hay archivos registrados</p>';
+        return;
+      }
+
+      list.innerHTML = keys.map(hash => `
+        <div class="saved-file">
+          <span>${index[hash].name} (${(index[hash].size/1024).toFixed(1)} KB)</span>
+          <span class="saved-date">Registrado: ${index[hash].date}</span>
+        </div>
+      `).join('');
+    }
+
+    // Limpiar archivos guardados
+    function clearSavedFiles() {
+      if (confirm('¿Estás seguro de que quieres borrar todo el registro de archivos? Esta acción no se puede deshacer.')) {
+        localStorage.removeItem('fileIndex');
+        showSavedFiles();
+      }
+    }
+
+    // Mostrar la lista de archivos cargados y verificar duplicados inmediatamente
+    async function updateFileList() {
+      if (files.length === 0) {
+        resultsDiv.innerHTML = "";
+        showSavedFiles();
+        return;
+      }
+
+      resultsDiv.innerHTML = '<p>Analizando archivos...</p>';
+      const savedIndex = loadSavedIndex();
+
+      // Calcular hashes para todos los archivos cargados
+      const hashes = await Promise.all(files.map(async file => ({ 
+        file, 
+        hash: await getFileHash(file) 
+      })));
+
+      // Verificar cada archivo contra el índice guardado y agruparlos
+      const groups = {};
+      const duplicates = [];
+      const newFiles = {};
+      let totalSize = 0;
+      let duplicateSize = 0;
+
+      hashes.forEach(h => {
+        totalSize += h.file.size;
+
+        const savedFile = savedIndex[h.hash];
+        
+        if (savedFile) {
+          // El archivo es un duplicado de uno guardado
+          duplicates.push({
+            file: h.file,
+            originalName: savedFile.name
+          });
+          duplicateSize += h.file.size;
+        }
+
+        // Agrupar para mostrar en la UI
+        if (!groups[h.hash]) {
+          groups[h.hash] = { 
+            hash: h.hash, 
+            files: [], 
+            saved: !!savedFile,
+            savedName: savedFile?.name || null
+          };
+        }
+        groups[h.hash].files.push(h.file);
+
+        // Si el hash no está en el índice, registrarlo inmediatamente
+        if (!savedIndex[h.hash]) {
+          console.log('Registrando nuevo hash:', h.hash, 'para archivo:', h.file.name);
+          newFiles[h.hash] = {
+            name: h.file.name,
+            size: h.file.size,
+            date: new Date().toLocaleString()
+          };
+        }
+      });
+
+      // Registrar todos los archivos nuevos encontrados
+      const newCount = Object.keys(newFiles).length;
+      if (newCount > 0) {
+        console.log('Guardando', newCount, 'archivos nuevos en el índice');
+        Object.assign(savedIndex, newFiles);
+        saveSavedIndex(savedIndex);
+      }
+
+      // Calcular ahorro estimado
+      const bytesToGB = (bytes) => bytes / (1024 ** 3);
+      let savedGB = bytesToGB(duplicateSize);
+      let waterSaved = savedGB * 50; // litros por GB
+      let energySaved = savedGB * 0.2; // kWh por GB
+
+      // Construir HTML con análisis detallado
+      let resultHtml = `
+        <h2>📊 Resultados del análisis</h2>
+        <p>Total de archivos analizados: <b>${files.length}</b></p>
+        <p>Archivos únicos encontrados: <b>${Object.keys(newFiles).length}</b></p>
+        <p>Duplicados detectados: <b class="duplicate">${duplicates.length}</b></p>
+      `;
+
+      // Mostrar duplicados agrupados por hash
+      const duplicatedGroups = Object.values(groups).filter(g => g.saved);
+      if (duplicatedGroups.length > 0) {
+        duplicatedGroups.forEach(g => {
+          resultHtml += `
+            <div style="margin-bottom:12px; padding:10px; border-radius:6px; background:#fbfdff;">
+              <div style="font-size:0.85rem; color:#444; margin-bottom:6px;">
+                Hash: <code>${g.hash}</code> 
+                <span style="color:#dc3545;">
+                  — Este archivo está guardado como: <strong>${g.savedName}</strong>
+                  — <strong>Encontrado ${g.files.length} ${g.files.length === 1 ? 'vez' : 'veces'}</strong>
+                </span>
+              </div>
+              <ul style="list-style:none; padding:0; margin:0;">
+          `;
+
+          g.files.forEach((f, index) => {
+            resultHtml += `
+              <li style="display:flex; justify-content:space-between; padding:8px; border-radius:4px; background:#fff; margin-bottom:6px;">
+                <div>
+                  <strong>${f.name}</strong> <small>(${(f.size/1024).toFixed(1)} KB)</small>
+                </div>
+                <div>
+                  <span class="duplicate">⚠️ Duplicado #${index + 1} de ${g.savedName}</span>
+                </div>
+              </li>
+            `;
+          });
+
+          resultHtml += `</ul></div>`;
+        });
+        
+      } else if (newCount) {
+        resultHtml += `<p class="unique">✅ Archivo nuevo registrado en el índice local.</p>`;
+      } else {
+        resultHtml += `<p>No se encontraron duplicados ni archivos nuevos para registrar.</p>`;
+      }
+
+      // Mostrar siempre el ahorro estimado (aunque sea 0) para que el usuario lo vea claramente
+      resultHtml += `
+        <hr>
+        <h3>🌱 Ahorro estimado al eliminar duplicados:</h3>
+        <p>Tamaño duplicado: ${(duplicateSize / (1024**2)).toFixed(2)} MB</p>
+        <p>💧 <b>${waterSaved.toFixed(2)}</b> litros de agua</p>
+        <p>⚡ <b>${energySaved.toFixed(4)}</b> kWh de energía</p>
+      `;
+
+      resultsDiv.innerHTML = resultHtml;
+      showSavedFiles();
+    }
+
+    // Eventos de arrastrar y soltar
+    dropArea.addEventListener("click", () => fileInput.click());
+    dropArea.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropArea.classList.add("highlight");
+    });
+    dropArea.addEventListener("dragleave", () => {
+      dropArea.classList.remove("highlight");
+    });
+    dropArea.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropArea.classList.remove("highlight");
+      files = [...files, ...e.dataTransfer.files];
+      updateFileList();
+    });
+    fileInput.addEventListener("change", async (e) => {
+      files = [...files, ...e.target.files];
+      updateFileList();
+    });
+
+    // Calcular hash de archivos
+    async function getFileHash(file) {
+      const buffer = await file.arrayBuffer();
+      const hashBuffer = await crypto.subtle.digest("SHA-256", buffer);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    // Listener para mostrar el índice guardado (debug)
+    showIndexBtn.addEventListener('click', () => {
+      const index = loadSavedIndex();
+      const pretty = Object.keys(index).length ? JSON.stringify(index, null, 2) : 'Índice vacío';
+      // Mostrar en consola y en pantalla
+      console.log('Índice guardado:', index);
+      const dbg = document.createElement('pre');
+      dbg.style.background = '#f1f3f5';
+      dbg.style.padding = '12px';
+      dbg.style.borderRadius = '6px';
+      dbg.style.overflow = 'auto';
+      dbg.textContent = pretty;
+      // Insertar o reemplazar pre existente
+      const existing = document.getElementById('savedIndexDebug');
+      if (existing) existing.replaceWith(dbg);
+      else resultsDiv.appendChild(dbg);
+      dbg.id = 'savedIndexDebug';
+    });
+
+    // El análisis ahora se ejecuta automáticamente en updateFileList() al agregar archivos.
+
+    // Mostrar archivos guardados al cargar la página
+    document.addEventListener('DOMContentLoaded', showSavedFiles);
+  </script>
+
+  <script>
+    // Hacer encabezados interactivos: animación al seleccionar (clic o teclado)
+    (function(){
+      const headings = document.querySelectorAll('h1,h2,h3,h4,h5');
+      headings.forEach(h => {
+        h.setAttribute('tabindex','0');
+        h.addEventListener('click', () => animateHeading(h));
+        h.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); animateHeading(h); } });
+      });
+      function animateHeading(el){
+        el.classList.add('selected');
+        setTimeout(() => el.classList.remove('selected'), 800);
+      }
+    })();
+  </script>
+
+</body>
+</html>
+
+</main>
+<footer>
+	<p>&copy; 2025 CleanCloud. Todos los derechos reservados.</p>
+</footer>
+</body>
+</html>
