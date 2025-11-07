@@ -1,0 +1,159 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Encuesta — ¿Qué te pareció la página?</title>
+	<link rel="stylesheet" href="css/syle.css" />
+</head>
+<body>
+	<main>
+			<section class="card">
+				<a href="index.html" class="back-link">← Volver al inicio</a>
+				<h1>Encuesta sobre la página</h1>
+			<p class="lead">Tus respuestas nos ayudan a mejorar. Esta encuesta se guarda localmente en tu navegador y no envía información a servidores externos.</p>
+
+			<form id="surveyForm">
+				<div class="field">
+					<label for="rating">1) ¿Cómo calificarías la página en general? <span class="small">(obligatorio)</span></label>
+					<div class="rating" id="rating">
+						<input type="radio" id="r1" name="rating" value="1"><label for="r1">1</label>
+						<input type="radio" id="r2" name="rating" value="2"><label for="r2">2</label>
+						<input type="radio" id="r3" name="rating" value="3"><label for="r3">3</label>
+						<input type="radio" id="r4" name="rating" value="4"><label for="r4">4</label>
+						<input type="radio" id="r5" name="rating" value="5"><label for="r5">5</label>
+					</div>
+				</div>
+
+				<div class="field">
+					<label for="design">2) ¿Qué te pareció el diseño y la usabilidad?</label>
+					<textarea id="design" name="design" rows="3" placeholder="Ej.: limpio, colores, navegación, botones..."></textarea>
+				</div>
+
+				<div class="field">
+					<label for="contentClear">3) ¿La información fue clara y suficiente?</label>
+					<select id="contentClear" name="contentClear">
+						<option value="">-- Selecciona --</option>
+						<option value="si">Sí, clara</option>
+						<option value="parcial">Parcialmente</option>
+						<option value="no">No, falta información</option>
+					</select>
+				</div>
+
+				<div class="field">
+					<label>4) ¿Detectaste algún problema técnico?</label>
+					<div>
+						<label><input type="checkbox" name="issues" value="links"> Enlaces rotos</label>
+					</div>
+					<div>
+						<label><input type="checkbox" name="issues" value="carga"> Problemas de carga</label>
+					</div>
+					<div>
+						<label><input type="checkbox" name="issues" value="responsive"> Problemas en móviles</label>
+					</div>
+					<div>
+						<label><input type="checkbox" name="issues" value="otro"> Otro</label>
+					</div>
+				</div>
+
+				<div class="field">
+					<label for="improve">5) ¿Qué mejorarías o añadirías?</label>
+					<textarea id="improve" name="improve" rows="4" placeholder="Describe brevemente cambios o ideas..."></textarea>
+				</div>
+
+				<div class="field">
+					<label for="email">Correo (opcional)</label>
+					<input id="email" name="email" type="email" placeholder="tu@correo.com" />
+					<div class="small">Si dejas tu correo podemos contactarte para dar seguimiento.</div>
+				</div>
+
+				<div style="display:flex;gap:8px;align-items:center">
+					<button type="submit" class="">Enviar encuesta</button>
+					<button type="button" id="clearStorage" class="btn-muted">Borrar respuestas guardadas</button>
+				</div>
+			</form>
+
+			<div id="message" aria-live="polite"></div>
+		</section>
+	</main>
+
+	<script>
+		// Guardar respuestas en localStorage como array bajo la clave 'encuestas'
+		const form = document.getElementById('surveyForm');
+		const message = document.getElementById('message');
+		const clearBtn = document.getElementById('clearStorage');
+
+		function getSelectedIssues() {
+			const checked = Array.from(document.querySelectorAll('input[name="issues"]:checked'));
+			return checked.map(i => i.value);
+		}
+
+		function getFormData() {
+			const data = {};
+			const rating = document.querySelector('input[name="rating"]:checked');
+			data.rating = rating ? rating.value : '';
+			data.design = document.getElementById('design').value.trim();
+			data.contentClear = document.getElementById('contentClear').value;
+			data.issues = getSelectedIssues();
+			data.improve = document.getElementById('improve').value.trim();
+			data.email = document.getElementById('email').value.trim();
+			data.timestamp = new Date().toISOString();
+			return data;
+		}
+
+		function saveResponse(obj) {
+			const key = 'encuestas';
+			const raw = localStorage.getItem(key);
+			const arr = raw ? JSON.parse(raw) : [];
+			arr.push(obj);
+			localStorage.setItem(key, JSON.stringify(arr));
+		}
+
+		form.addEventListener('submit', (e) => {
+			e.preventDefault();
+			message.innerHTML = '';
+			const data = getFormData();
+			if (!data.rating) {
+				message.innerHTML = '<div class="thanks" style="background:#fff2f0;border:1px solid #ffd2cb">Por favor selecciona una calificación antes de enviar.</div>';
+				return;
+			}
+
+			saveResponse(data);
+			message.innerHTML = `<div class="thanks"><strong>¡Gracias!</strong> Tu opinión fue guardada localmente. <div class="small">Fecha: ${new Date(data.timestamp).toLocaleString()}</div></div>`;
+			form.reset();
+		});
+
+		clearBtn.addEventListener('click', () => {
+			if (confirm('¿Borrar todas las encuestas guardadas en este navegador?')) {
+				localStorage.removeItem('encuestas');
+				message.innerHTML = '<div class="thanks">Datos eliminados.</div>';
+			}
+		});
+	</script>
+
+	<script>
+		(function(){
+		    const headings = document.querySelectorAll('h1,h2,h3,h4,h5');
+		    headings.forEach(h => {
+		      h.setAttribute('tabindex','0');
+		      h.addEventListener('click', () => animateHeading(h));
+		      h.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); animateHeading(h); } });
+		    });
+		    function animateHeading(el){
+		      el.classList.add('selected');
+		      setTimeout(() => el.classList.remove('selected'), 800);
+		    }
+
+		    // Exponer una función global para probar la animación en todos los títulos
+		    window.animateHeadingAll = function(){
+		      headings.forEach(h => animateHeading(h));
+		    };
+
+		    // Vincular el botón de prueba si existe
+		    const testBtn = document.getElementById('testHeadingsBtn');
+		    if (testBtn) testBtn.addEventListener('click', () => window.animateHeadingAll());
+		  })();
+	</script>
+</body>
+</html>
